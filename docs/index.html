@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Still Get There?</title>
+<meta name="description" content="A scenario map: walking to safety after an earthquake in Lisbon.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <section class="panel">
+      <header>
+        <h1>Can You Still Get There?</h1>
+        <p class="sub">Walking to safety after an earthquake in Lisbon</p>
+      </header>
+      <div class="buttons" id="buttons" role="group" aria-label="Choose a scenario"></div>
+      <dl class="numbers" aria-live="polite">
+        <div><dt>Buildings that can reach a meeting point</dt><dd id="reach">–</dd></div>
+        <div><dt>Within 10 minutes</dt><dd id="ten">–</dd></div>
+      </dl>
+      <div class="key">
+        <h2>Median walking time</h2>
+        <ul id="legend"></ul>
+        <label class="switch"><input type="checkbox" id="streets"> <span>Show closed streets</span></label>
+        <p id="streetnote" class="note"></p>
+        <ul class="lines">
+          <li><i class="dot"></i>Meeting point</li>
+          <li><i class="dash"></i>Study area</li>
+          <li class="st"><i class="line narrow"></i>Closed street</li>
+          <li class="st"><i class="line passage"></i>Closed passage under a building</li>
+        </ul>
+      </div>
+    </section>
+    <div class="mapbox">
+      <div id="map" aria-label="Map of walking times in central Lisbon"></div>
+      <p class="hint">Select a hexagon for details</p>
+    </div>
+  </div>
+  <div class="text">
+    <section>
+      <h2>How it works</h2>
+      <ul>
+        <li>We follow the streets from each building to the nearest meeting point. Walking speed is <b data-v="speed"></b> m/s.</li>
+        <li>On a normal day, all walking routes in the map data are open.</li>
+        <li>In each scenario, streets narrower than <b data-v="limits"></b> m are closed. Width is the distance between facing buildings.</li>
+        <li>Passages under buildings are closed in all three scenarios.</li>
+        <li>Each hexagon is <b data-v="hexWidth"></b> m wide. Its colour shows the median (middle) time of its buildings. Buildings that cannot reach a point count as the longest times.</li>
+        <li>Black means that more than half of the buildings cannot reach a meeting point.</li>
+        <li>The two big numbers cover all <b data-v="total"></b> buildings in the study area.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Slopes, building height and building strength are not included.</strong> Real walks in hilly Lisbon can take longer.</li>
+        <li>The map does not predict which streets will close. It asks: what if they do?</li>
+        <li>Stairs count as flat streets.</li>
+        <li>Widths come from building outlines in OpenStreetMap. Streets close to a limit are uncertain, and one narrow spot can be missed.</li>
+        <li>The size of a meeting point is not checked. It may be too small for everyone.</li>
+        <li><b data-v="unconnected"></b> buildings are too far from a mapped street. They count as not reaching a point.</li>
+        <li>Meeting points were downloaded on 23 December 2026 and can change. Check the official list of the city.</li>
+        <li>Hexagons with fewer than <b data-v="minBuildings"></b> buildings are hidden.</li>
+      </ul>
+    </section>
+    <section class="sources">
+      <h2>Sources</h2>
+      <p>Streets, buildings and background map: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL). Street data on this page is also available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</p>
+      <p>Emergency meeting points: <a href="https://dados.cm-lisboa.pt/en/dataset/plano-municipal-de-emergencia-em-protecao-civil-pmepc/resource/1df28fd3-9c10-4cde-9954-5397e275e333">Câmara Municipal de Lisboa</a> (CC0).</p>
+      <p>This is an independent project. It is not connected to or approved by the city of Lisbon, any emergency service or OpenStreetMap.</p>
+      <p>The map is provided as it is, without any guarantee. Do not use it for safety, property or insurance decisions.</p>
+      <p>Map library: <a href="https://leafletjs.com">Leaflet</a> (<a href="lib/leaflet/LICENSE">BSD 2-Clause</a>).</p>
+    </section>
+  </div>
+</main>
+<p class="warning" role="note">Scenario study. Not an official evacuation or risk map. In an emergency, follow official instructions.</p>
+<noscript><p class="nojs">This map needs JavaScript.</p></noscript>
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

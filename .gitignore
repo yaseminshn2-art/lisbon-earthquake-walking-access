@@ -1,0 +1,23 @@
+# Private local files (Turkish originals, uncleaned copies)
+yerel/
+
+# Backups
+*_yedek*
+*.bak
+*~
+
+# Raw downloads
+veri/ham/
+
+# Temporary files
+*.tmp
+*.log
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.aux.xml
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store

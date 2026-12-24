@@ -1,0 +1,66 @@
+# Baska bir sehir icin once bu dosyayi degistirin. Yollar proje klasorune goredir.
+
+[sehir]
+ad = "Lizbon tarihî merkezi"
+epsg = 3763                      # metre kullanan yerel koordinat sistemi
+
+[alan]                           # calisma alani (derece) ve cevre payi
+guney = 38.705
+kuzey = 38.725
+bati = -9.150
+dogu = -9.120
+cevre_m = 1000                   # bu kadar cevredeki toplanma noktalari da kullanilir
+
+[yurume]
+hiz_m_sn = 1.2
+en_fazla_baglanti_m = 50         # bina/nokta yola bundan uzaksa "baglanamadi" sayilir
+haric_erisim = ["customers"]     # biletli/musteriye ozel yollar
+# Kaldirimi oldugu yazilmamis tunellerde yurunmeyecek yol turleri
+haric_arac_tuneli = ["trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link"]
+meydan_kenar_araligi_m = 25      # meydan kenarina bu aralikla dugum konur
+
+[altigen]
+genislik_m = 100                 # karsilikli iki kenar arasi
+en_az_bina = 3                   # daha az binasi olan altigen gizlenir
+
+[genislik]
+ornek_araligi_m = 10             # yol boyunca olcum araligi
+bakis_m = 30                     # her yana en fazla bu kadar bakilir
+# sokagi cevreleyen duvar sayilmayan yapilar
+sayilmayan_yapilar = ["roof", "pillar", "kiosk", "shed", "greenhouse", "storage_tank"]
+# OSM genislik karsilastirmasinda ayri tutulan turler (yazan genislik kaldirimin kendisidir)
+kaldirim_turleri = ["footway", "path", "cycleway", "steps"]
+
+# Bu genislikten dar sokaklar kapanir. Hafiften agira dogru siralayin.
+[[senaryo]]
+ad = "hafif"
+baslik = "Hafif"
+dar_m = 4
+
+[[senaryo]]
+ad = "orta"
+baslik = "Orta"
+dar_m = 6
+
+[[senaryo]]
+ad = "agir"
+baslik = "Ağır"
+dar_m = 8
+
+[harita]
+sinirlar_dk = [5, 10, 15]
+renkler = ["#ffffd4", "#fed98e", "#fe9929", "#993404"]   # acik = kisa, koyu = uzun
+baslik = "Normal gün: en yakın toplanma noktasına yürüme süresi"
+kaynak = "© OpenStreetMap contributors (ODbL), openstreetmap.org/copyright | Emergency meeting points: Câmara Municipal de Lisboa, open data portal (CC0)"
+
+[dosya]
+veri = "veri/lizbon.gpkg"
+ham_yollar = "veri/ham/osm/yollar_ham.json"
+sonuc = "veri/sonuclar.gpkg"
+sonuc_katman = "normal_gun_altigen"
+proje = "lizbon.qgz"
+harita = "cikti/02_normal_gun.png"
+
+[kontrol]
+rastgele_bina = 5
+tohum = 42                       # ayni 5 bina tekrar secilebilsin diye
